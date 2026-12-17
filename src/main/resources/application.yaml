@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: mono-banking-app
+  database:
+    url: jdbc:h2:mem:bankddb;DB_CLOSE_DELAY=-1;DATABASE_TO_UPPER=false
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      dll-auto: validate # flyway сам создает схему, а не Hibernate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
